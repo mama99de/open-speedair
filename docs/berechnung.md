@@ -217,6 +217,26 @@ OpenFOAM 1912, stationär, Turbulenzmodell k-ω SST mit Wandfunktionen, halbes M
 
 **Nicht enthalten:** Propellerstrahl, laminare Laufstrecken, Ruderspalte, Kühlluft durch die Nase, der 2,5 mm schmale Drehspalt am Motor, Anlenkungen, Verformung, Landung und Überziehen.
 
+## Wirbelgitter-Analyse
+
+![Wirbelgitter-Analyse](../bilder/wirbelgitter.png)
+
+Eigenes Wirbelgitterverfahren für Flügel und V-Leitwerk mit Profilpolaren aus NeuralFoil je Streifen, also die Rechenart von FLZ_Vortex, aber nicht das Programm selbst. Jeder Punkt ist ausgetrimmt. Der Rumpf geht nur über sein Kippmoment und den Widerstand aus der 3D-Rechnung ein.
+
+| Größe | Rumpf 18650, 1,17 kg | Rumpf 21700, 1,32 kg |
+|---|---|---|
+| Beste Gleitzahl | 24 bei 51 km/h | 24 bei 55 km/h |
+| Geringstes Sinken | 0,59 m/s bei 48 km/h | 0,61 m/s bei 53 km/h |
+| Abriss ohne Klappen | 43 km/h | 46 km/h |
+| Abriss mit Klappen 10°/4° | 41 km/h | 43 km/h |
+
+- Die Auftriebsverteilung liegt fast genau auf der Ellipse.
+- Ohne Klappen beginnt der Abriss am Randbogen, der restliche Flügel ist dann zu rund 90 % ausgelastet. Mit Klappen beginnt er innen am Rumpf.
+- Neutralpunkt bei `y = 12,9 mm`, Stabilitätsmaß 20 %. Die 3D-Rechnung ergibt 17 %, das ältere Verfahren 11 bis 12 %.
+- Bei 320 km/h steht das Höhenruder auf 0°, bei 45 km/h auf rund −6°.
+
+Die Profilwerte gelten für eine glatte Oberfläche. Bei sehr kleinen Tiefen am Randbogen sind sie unsicher.
+
 ## Zweiter Rumpf für 21700
 
 ![Rumpf für sechs 21700-Zellen im Vergleich](../bilder/rumpf_21700.png)
