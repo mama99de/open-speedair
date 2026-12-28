@@ -1,0 +1,11 @@
+partdown 3
+part "Regler Sequre 28120" {
+  material "FR4" (density: 1900 kg/m3)
+  color "#2f62a0"
+  bought
+  designation "Sequre 28120, 120 A, 2-8S, ESCape32, BEC 10 A"
+  mass 26 g
+  sketch plan on xy { kasten = rect(20 mm, 50 mm) }
+  koerper = extrude(plan, 17 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

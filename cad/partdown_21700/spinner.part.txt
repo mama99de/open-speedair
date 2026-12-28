@@ -1,0 +1,14 @@
+partdown 3
+part "Spinner 38 mm" {
+  material "CFK"
+  color "#e8571c"
+  bought
+  designation "Spinner 38 mm, Mittelstück 10 mm breit für Klappblätter, 5 mm Bohrung"
+  mass 22 g
+  sketch profil on xy(-3 mm) { halb = polygon([[0, -264 mm], [3.6 mm, -262.6 mm], [8.6 mm, -256 mm], [13.6 mm, -245.5 mm], [17.4 mm, -233.5 mm], [18.9 mm, -221.5 mm], [2.7 mm, -221.5 mm], [2.7 mm, -236.5 mm], [0, -236.5 mm]]) }
+  kappe = revolve(profil, axis: y)
+  // Schlitze für die Klappblätter
+  sketch schlitz_plan on yz { fenster = rect(w: 13 mm, h: 17 mm, center: [-229 mm, -3 mm]) }
+  schlitze = cut(schlitz_plan, both: true, depth: 60 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

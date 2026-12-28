@@ -1,0 +1,10 @@
+partdown 3
+part "Passstift 2,5 mm" {
+  material "CFK" (density: 1500 kg/m3)
+  color "#8b929a"
+  bought
+  designation "CFK-Rundstab 2,5 mm"
+  sketch rund_plan on xy(-4.5 mm) { rund = circle(d: 2.5 mm) }
+  stift = extrude(rund_plan, 16.5 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

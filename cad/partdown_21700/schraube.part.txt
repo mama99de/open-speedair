@@ -1,0 +1,10 @@
+partdown 3
+part "Senkschraube M4x12" {
+  material "Stahl" (density: 7850 kg/m3)
+  color "#c9ced4"
+  bought
+  designation "ISO 10642 M4x12"
+  sketch halb_plan on xz { halb = polygon([[0, 0], [3.9 mm, 0], [2 mm, -2.1 mm], [2 mm, -12 mm], [0, -12 mm]]) }
+  schraube = revolve(halb_plan, axis: y)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Holmsteg Zentrum" {
+  material "ASA"
+  color "#e8e6df"
+  made by print(walls: 4, infill: 100)
+  // Umriss folgt dem Profil minus Schale, Gurt und Klebespalt
+  sketch umriss_plan on xz(-4 mm) { umriss = polygon([[-29.8 mm, -1.412 mm], [-17.88 mm, -1.393 mm], [-5.96 mm, -1.375 mm], [5.96 mm, -1.375 mm], [17.88 mm, -1.393 mm], [29.8 mm, -1.412 mm], [29.8 mm, 4.459 mm], [17.88 mm, 4.442 mm], [5.96 mm, 4.424 mm], [-5.96 mm, 4.424 mm], [-17.88 mm, 4.442 mm], [-29.8 mm, 4.459 mm]]) }
+  steg = extrude(umriss_plan, 8 mm)
+  frame print_bed = place(steg.back, at: [0, 0])
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

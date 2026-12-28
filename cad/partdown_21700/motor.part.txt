@@ -1,0 +1,16 @@
+partdown 3
+part "Motor 3115 1050KV" {
+  material "Motor" (density: 3600 kg/m3)
+  color "#5a6068"
+  bought
+  designation "Hobbywing XRotor 3115, 1050 KV"
+  mass 126 g
+  sketch rund_plan on xz(190.5 mm) { rund = circle(d: 37.2 mm, center: [0 mm, -3 mm]) }
+  koerper = extrude(rund_plan, 29.5 mm)
+  sketch welle_plan on xz(220 mm) { welle = circle(d: 5 mm, center: [0 mm, -3 mm]) }
+  welle = extrude(welle_plan, 16 mm)
+  // Motorboden, liegt an der Stirn des Rumpfs an
+  sketch boden_plan on xz(188 mm) { boden = circle(d: 27 mm, center: [0, -3 mm]) }
+  boden = extrude(boden_plan, 2.6 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

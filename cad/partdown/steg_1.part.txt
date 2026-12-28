@@ -1,0 +1,11 @@
+partdown 3
+part "Holmsteg innen" {
+  material "ASA"
+  color "#e8e6df"
+  made by print(walls: 4, infill: 100)
+  // Umriss folgt dem Profil minus Schale, Gurt und Klebespalt
+  sketch umriss_plan on xz(-3 mm) { umriss = polygon([[30.2 mm, -1.414 mm], [68.56 mm, -0.074 mm], [106.92 mm, 1.264 mm], [145.28 mm, 2.599 mm], [183.64 mm, 3.933 mm], [222 mm, 5.263 mm], [222 mm, 10.937 mm], [183.64 mm, 9.64 mm], [145.28 mm, 8.346 mm], [106.92 mm, 7.055 mm], [68.56 mm, 5.765 mm], [30.2 mm, 4.478 mm]]) }
+  steg = extrude(umriss_plan, 6 mm)
+  frame print_bed = place(steg.back, at: [0, 0])
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

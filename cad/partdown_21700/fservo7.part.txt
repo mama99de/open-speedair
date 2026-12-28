@@ -1,0 +1,11 @@
+partdown 3
+part "Servo Querruder" {
+  material "Aluminium" (density: 2700 kg/m3)
+  color "#9aa1aa"
+  bought
+  designation "KST X06 V6"
+  mass 6 g
+  sketch plan on xy { kasten = rect(20 mm, 16.6 mm) }
+  koerper = extrude(plan, 7 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

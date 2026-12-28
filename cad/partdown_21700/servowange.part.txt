@@ -1,0 +1,11 @@
+partdown 3
+part "Servowange" {
+  material "ASA"
+  color "#e8e6df"
+  made by print(walls: 3, infill: 100)
+  // je zwei Stück links und rechts neben jedes Flügelservo kleben
+  sketch plan on xy { leiste = rect(2 mm, 13 mm) }
+  leiste = extrude(plan, 3.4 mm)
+  frame print_bed = place(leiste.start, at: [0, 0])
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Zelle EVE 30PL" {
+  material "Akku" (density: 2700 kg/m3)
+  color "#2f9e63"
+  bought
+  designation "EVE INR18650-30PL"
+  mass 47 g
+  sketch rund_plan on xz(-32.5 mm) { rund = circle(d: 18.5 mm, center: [0 mm, 0 mm]) }
+  koerper = extrude(rund_plan, 65 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

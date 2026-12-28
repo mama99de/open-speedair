@@ -1,0 +1,13 @@
+partdown 3
+part "Servobrett Leitwerk" {
+  material "ASA"
+  color "#e8e6df"
+  made by print(walls: 4, infill: 100)
+  // quer im Rumpfrohr eingeharzt, trägt beide Leitwerksservos
+  sketch plan on xy { brett = rect(21 mm, 34 mm) - repeat(circle(d: 3.2 mm), at: [[0, 14.5 mm], [0, -14.5 mm]]) }
+  brett = extrude(plan, 2 mm)
+  sketch wangen_plan on xy(2 mm) { wangen = repeat(rect(1.1 mm, 25 mm), at: [[9.95 mm, 0], [-9.95 mm, 0]]) }
+  wangen = extrude(wangen_plan, 5 mm)
+  frame print_bed = place(brett.start, at: [0, 0])
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

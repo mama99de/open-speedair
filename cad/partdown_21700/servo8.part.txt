@@ -1,0 +1,11 @@
+partdown 3
+part "Servo V-Leitwerk" {
+  material "Aluminium" (density: 2700 kg/m3)
+  color "#9aa1aa"
+  bought
+  designation "KST X08 V6"
+  mass 9 g
+  sketch plan on xy { kasten = rect(8 mm, 23.5 mm) }
+  koerper = extrude(plan, 16.8 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

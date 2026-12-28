@@ -1,0 +1,11 @@
+partdown 3
+part "Schraubbuchse" {
+  material "ASA"
+  color "#e8e6df"
+  made by print(walls: 6, infill: 100)
+  // sitzt zwischen den Schalen, nimmt den Senkkopf auf
+  sketch ring_plan on xz { ring = polygon([[5 mm, 0], [5 mm, 3.962 mm], [4.2 mm, 3.962 mm], [2.25 mm, 2.062 mm], [2.25 mm, 0]]) }
+  buchse = revolve(ring_plan, axis: y)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

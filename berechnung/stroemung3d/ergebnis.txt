@@ -1,0 +1,81 @@
+Mon Dec 28 12:30:49 CET 2026
+mittel Schritt 100
+  Rumpf           W 1.461 N (Druck 0.306, Reibung 1.155)  A -2.50 N  cw 0.00192 ca -0.0033 cm -0.0002
+  Motor, Spinner  W 0.619 N (Druck 0.418, Reibung 0.201)  A 0.03 N  cw 0.00081 ca 0.0000 cm 0.0000
+  Leitwerk        W 1.943 N (Druck 0.953, Reibung 0.989)  A 0.53 N  cw 0.00255 ca 0.0007 cm -0.0026
+  Flügel          W 15.804 N (Druck 8.478, Reibung 7.326)  A 76.18 N  cw 0.02078 ca 0.1002 cm -0.0183
+  Summe           W 19.826 N (Druck 10.155, Reibung 9.671)  A 74.24 N  cw 0.02607 ca 0.0976 cm -0.0211
+  y+ 5/50/95 %: 26 47 65; rueckstroemend 0.04 % der Flaeche
+mittel Schritt 400
+  Rumpf           W 1.048 N (Druck 0.029, Reibung 1.019)  A -2.39 N  cw 0.00138 ca -0.0031 cm -0.0006
+  Motor, Spinner  W 0.340 N (Druck 0.192, Reibung 0.148)  A 0.04 N  cw 0.00045 ca 0.0000 cm 0.0001
+  Leitwerk        W 1.214 N (Druck 0.530, Reibung 0.683)  A 0.62 N  cw 0.00160 ca 0.0008 cm -0.0037
+  Flügel          W 10.090 N (Druck 3.864, Reibung 6.226)  A 79.78 N  cw 0.01327 ca 0.1049 cm -0.0177
+  Summe           W 12.690 N (Druck 4.615, Reibung 8.075)  A 78.05 N  cw 0.01669 ca 0.1026 cm -0.0219
+  y+ 5/50/95 %: 18 44 64; rueckstroemend 0.06 % der Flaeche
+Reihe 2
+mittel Schritt 600
+  Rumpf           W 1.126 N (Druck 0.100, Reibung 1.026)  A -3.58 N  cw 0.00148 ca -0.0047 cm -0.0003
+  Motor, Spinner  W 0.339 N (Druck 0.192, Reibung 0.148)  A -0.21 N  cw 0.00045 ca -0.0003 cm -0.0006
+  Leitwerk        W 1.231 N (Druck 0.558, Reibung 0.673)  A -2.02 N  cw 0.00162 ca -0.0027 cm 0.0153
+  Flügel          W 10.307 N (Druck 4.449, Reibung 5.859)  A 14.23 N  cw 0.01355 ca 0.0187 cm -0.0207
+  Summe           W 13.004 N (Druck 5.299, Reibung 7.705)  A 8.41 N  cw 0.01710 ca 0.0111 cm -0.0063
+  y+ 5/50/95 %: 18 43 63; rueckstroemend 0.12 % der Flaeche
+mittel Schritt 800
+  Rumpf           W 1.034 N (Druck 0.002, Reibung 1.032)  A 0.15 N  cw 0.00136 ca 0.0002 cm -0.0009
+  Motor, Spinner  W 0.351 N (Druck 0.203, Reibung 0.148)  A 0.53 N  cw 0.00046 ca 0.0007 cm 0.0014
+  Leitwerk        W 1.321 N (Druck 0.654, Reibung 0.667)  A 5.65 N  cw 0.00174 ca 0.0074 cm -0.0401
+  Flügel          W 11.533 N (Druck 5.366, Reibung 6.166)  A 211.61 N  cw 0.01517 ca 0.2783 cm -0.0136
+  Summe           W 14.238 N (Druck 6.226, Reibung 8.013)  A 217.95 N  cw 0.01872 ca 0.2866 cm -0.0531
+  y+ 5/50/95 %: 19 44 62; rueckstroemend 0.11 % der Flaeche
+mittel Schritt 1100
+  Rumpf           W 1.362 N (Druck 0.279, Reibung 1.083)  A 3.97 N  cw 0.00179 ca 0.0052 cm -0.0009
+  Motor, Spinner  W 0.394 N (Druck 0.245, Reibung 0.149)  A 1.26 N  cw 0.00052 ca 0.0017 cm 0.0034
+  Leitwerk        W 1.889 N (Druck 1.297, Reibung 0.592)  A 12.86 N  cw 0.00248 ca 0.0169 cm -0.0923
+  Flügel          W 19.508 N (Druck 14.638, Reibung 4.870)  A 390.12 N  cw 0.02565 ca 0.5130 cm -0.0068
+  Summe           W 23.152 N (Druck 16.458, Reibung 6.694)  A 408.21 N  cw 0.03045 ca 0.5368 cm -0.0965
+  y+ 5/50/95 %: 15 41 56; rueckstroemend 1.02 % der Flaeche
+End
+
+Finalising parallel run
+    cells:            526646
+    Max aspect ratio = 25.012589 OK.
+    Mesh non-orthogonality Max: 64.745297 average: 10.468015
+ ***Max skewness = 5.8334902, 15 highly skew faces detected which may impair the quality of the results
+grob Schritt 400
+  Rumpf           W 1.122 N (Druck 0.130, Reibung 0.992)  A -3.43 N  cw 0.00148 ca -0.0045 cm -0.0001
+  Motor, Spinner  W 0.344 N (Druck 0.192, Reibung 0.152)  A -0.21 N  cw 0.00045 ca -0.0003 cm -0.0006
+  Leitwerk        W 1.279 N (Druck 0.642, Reibung 0.637)  A -2.57 N  cw 0.00168 ca -0.0034 cm 0.0193
+  Flügel          W 10.846 N (Druck 5.223, Reibung 5.624)  A 18.04 N  cw 0.01426 ca 0.0237 cm -0.0217
+  Summe           W 13.591 N (Druck 6.187, Reibung 7.404)  A 11.83 N  cw 0.01787 ca 0.0156 cm -0.0032
+  y+ 5/50/95 %: 23 51 78; rueckstroemend 0.15 % der Flaeche
+End
+
+Finalising parallel run
+    cells:            861368
+    Max aspect ratio = 20.224497 OK.
+    Mesh non-orthogonality Max: 64.866073 average: 9.9887702
+ ***Max skewness = 5.9185623, 2 highly skew faces detected which may impair the quality of the results
+r21 Schritt 300
+  Rumpf           W 1.215 N (Druck 0.130, Reibung 1.085)  A -4.63 N  cw 0.00160 ca -0.0061 cm -0.0008
+  Motor, Spinner  W 0.364 N (Druck 0.218, Reibung 0.146)  A -0.16 N  cw 0.00048 ca -0.0002 cm -0.0005
+  Leitwerk        W 1.215 N (Druck 0.547, Reibung 0.668)  A -1.89 N  cw 0.00160 ca -0.0025 cm 0.0144
+  Flügel          W 10.226 N (Druck 4.398, Reibung 5.828)  A 12.36 N  cw 0.01345 ca 0.0163 cm -0.0204
+  Summe           W 13.019 N (Druck 5.293, Reibung 7.726)  A 5.68 N  cw 0.01712 ca 0.0075 cm -0.0072
+  y+ 5/50/95 %: 18 43 63; rueckstroemend 0.13 % der Flaeche
+End
+
+Finalising parallel run
+    cells:            1381297
+    Max aspect ratio = 31.665817 OK.
+    Mesh non-orthogonality Max: 64.918057 average: 9.2999891
+ ***Max skewness = 4.3706571, 5 highly skew faces detected which may impair the quality of the results
+fein Schritt 400
+  Rumpf           W 1.161 N (Druck 0.056, Reibung 1.105)  A -3.28 N  cw 0.00153 ca -0.0043 cm -0.0000
+  Motor, Spinner  W 0.342 N (Druck 0.187, Reibung 0.155)  A -0.20 N  cw 0.00045 ca -0.0003 cm -0.0006
+  Leitwerk        W 1.147 N (Druck 0.451, Reibung 0.696)  A -2.60 N  cw 0.00151 ca -0.0034 cm 0.0193
+  Flügel          W 9.838 N (Druck 3.702, Reibung 6.136)  A 15.77 N  cw 0.01294 ca 0.0207 cm -0.0214
+  Summe           W 12.488 N (Druck 4.396, Reibung 8.092)  A 9.69 N  cw 0.01642 ca 0.0127 cm -0.0027
+  y+ 5/50/95 %: 17 35 49; rueckstroemend 0.24 % der Flaeche
+Mon Dec 28 14:36:32 CET 2026
+FERTIG

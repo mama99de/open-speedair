@@ -1,0 +1,11 @@
+partdown 3
+part "Empfänger ExpressLRS" {
+  material "FR4" (density: 1900 kg/m3)
+  color "#3f9a5b"
+  bought
+  designation "ExpressLRS-Empfänger mit 6 PWM-Ausgängen"
+  mass 5 g
+  sketch plan on xy { kasten = rect(14 mm, 18 mm) }
+  koerper = extrude(plan, 3 mm)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,5 @@
+import geo,numpy as np
+def adapt(g,d):
+    s=d["sections"]; g.src=d["status"]; F={k:geo.split(v) for k,v in d["foils"].items()}
+    g.wx=[q["x"] for q in s if q["x"]!=28]; q=[q for q in s if q["x"]!=28]; g.chord=[a["chord"] for a in q]; g.yle=[a["y_le"] for a in q]; g.z=[a["z"] for a in q]; g.tw=[0]*len(q); g.foils=[F[a["foil"]] for a in q]
+    g.hull=[(r["y"],r["breite"],r["hoehe"],r["z"],float(np.interp(r["y"],[-182,-172,-120,100,190,640],[2.0,2.0,2.5,2.5,2.1,2.0]))) for r in d["rumpf"]]; g.tail=d["leitwerk"]; g.tf=F["leitwerk"]
