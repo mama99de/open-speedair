@@ -10,6 +10,7 @@ Arbeitsskripte aus der Entwicklung, unaufgeräumt und mit festen Pfaden (`/home/
 | `formen` | erzeugt und prüft die Druckformen |
 | `cad` | erzeugt das 3D-Modell |
 | `bilder` | Blender-Szenen und Übersichtszeichnung |
+| `struktur` | Flattern des ganzen Fliegers, Ruderwirkung, Lippe, Servoöffnungen, Verbinderknick |
 | `wirbelgitter` | Wirbelgitter mit Profilpolaren, Trimmung und Gleitpolare |
 | `stroemung3d` | 3D-Strömungsrechnung mit OpenFOAM, Ergebnisse in `ergebnis.txt` |
 | `dekor` | Designs und Schnittdateien |

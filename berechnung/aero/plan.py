@@ -7,7 +7,7 @@ A=lambda x:np.maximum(3.3,40*(1-np.asarray(x,float)/800)**1.35); gw=lambda x:np.
 INK="#22252a";COL=dict(st80="#3d4249",biax="#2f7f9e",st100="#7a5ea8",glas="#d9b84a",ud="#e0621b",rov="#c0301c",mitte="#3f9a5b")
 NAME=dict(st80="Spread Tow 80 g/m², 45°",biax="Biaxgelege 200 g/m² (±45°)",st100="Spread Tow 100 g/m², 45°",glas="Glasgewebe",ud="UD-Kohle 150 g/m²",rov="Roving 16k",mitte="Mittelverstärkung Biax 200 g/m²")
 def page(pdf,t,sub):
-    f=plt.figure(figsize=(16.54,11.69)); f.text(.04,.95,t,fontsize=20,weight="bold",color=INK); f.text(.04,.922,sub,fontsize=11,color="#555"); f.text(.04,.022,"open speedAIr · Belegungsplan v2.6 · gerechnet, noch nicht gebaut oder belastet",fontsize=8.5,color="#777"); return f
+    f=plt.figure(figsize=(16.54,11.69)); f.text(.04,.95,t,fontsize=20,weight="bold",color=INK); f.text(.04,.922,sub,fontsize=11,color="#555"); f.text(.04,.022,"open speedAIr · Belegungsplan v2.7 · gerechnet, noch nicht gebaut oder belastet",fontsize=8.5,color="#777"); return f
 def ax(f,r): a=f.add_axes(r); a.set_aspect("equal"); a.axis("off"); return a
 def strip(a,x0,x1,f0,f1,col,al=1,z=2,hatch=None,mir=False,n=40,ec=None):
     x=np.linspace(x0,x1,n); P=np.r_[np.c_[x,-f0(x)],np.c_[x,-f1(x)][::-1]]
@@ -63,7 +63,7 @@ for k,(cn,t,h) in enumerate([("st80","Leitwerk, Lage 1 und 2: Spread Tow 80 g/m�
 rows=[["Bauteil","Lagen von außen nach innen","Dicke ca."],["Flügel, 0 bis 600 mm","80 ST + 200 Biax","0,32 mm"],["Flügel, 600 bis 800 mm","80 ST + 100 ST","0,22 mm"],["Flügelmitte, ± 120 mm","80 ST + 2 × 200 Biax","0,54 mm"],["Rumpfnase","Glas 100 + 160 + 160","0,40 mm"],["Rumpf hinten","80 ST + 200 Biax + 2 × UD","0,32 mm"],["Rumpf am Flügel","80 ST + 2 × 200 Biax","0,54 mm"],["V-Leitwerk","2 × 80 ST + UD-Gurt","0,19 mm"],["Lippe vorn","ca. 10 × Gewebe 200, 0/90°","min. 2 mm"]]
 f.text(.69,.885,"Lagenaufbau auf einen Blick",fontsize=11,weight="bold",color=INK); table(f,[.69,.53,.28,.34],rows,[.33,.48,.19],fs=8.6)
 f.text(.69,.49,"Hinweise",fontsize=11,weight="bold",color=INK)
-f.text(.69,.475,"• ST = Spread Tow\n• Empfänger und Antennen in die Glasnase.\n• Lippe: ca. 10 Lagen Gewebe innen unter die Haut,\n  15 bis 40 mm nach vorn gestaffelt, Flügel in\n  Trennfolie einsetzen und so abformen.\n• Motorspant 3 mm GFK innen auf die nasse Stirn\n  der Nase legen, bevor die Form zugeht.\n• Kohle leitet Strom. Akkuschacht und Kabelwege\n  innen mit einer Lage Glas auslegen.\n• Rumpfnaht: innen mit Nahtband 25 mm\n  oder mit Schlauch andrücken. Gedruckte Form nur\n  mit wenig Druck und erst nach einem Probelauf.\n• Mutternplatte und Akkuanschläge einharzen,\n  nicht nur kleben.",fontsize=10.5,color=INK,linespacing=1.55,va="top")
+f.text(.69,.475,"• ST = Spread Tow\n• Empfänger und Antennen in die Glasnase.\n• Lippe: ca. 10 Lagen Gewebe innen unter die Haut,\n  15 bis 40 mm nach vorn gestaffelt, Flügel in\n  Trennfolie einsetzen und so abformen.\n• Motorspant 3 mm GFK innen auf die nasse Stirn\n  der Nase legen, bevor die Form zugeht.\n• Kohle leitet Strom. Akkuschacht und Kabelwege\n  innen mit einer Lage Glas auslegen.\n• Rumpfnaht: innen mit Nahtband 25 mm\n  oder mit Schlauch andrücken. Gedruckte Form nur\n  mit wenig Druck und erst nach einem Probelauf.\n• Rahmen um die Flügelöffnung: 3 Lagen Gewebe\n  200 g, 14 mm breit, von der Lippe bis y = 69.\n• Mutternplatte und Akkuanschläge einharzen,\n  nicht nur kleben.",fontsize=10.5,color=INK,linespacing=1.55,va="top")
 pdf.savefig(f); f.savefig("/home/claude/bp2.png",dpi=70); plt.close(f)
 # Seite 3 Zuschnitt und Mengen
 S_half=np.trapezoid(C,X)/1e6; pieces=[]

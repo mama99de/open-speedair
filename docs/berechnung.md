@@ -109,7 +109,7 @@ Widerstand bei Re 410.000 und Mach 0,26, gewichtet über 0 bis 2° Anstellwinkel
 - **Tempo:** bringt nur rund 0,5 km/h.
 - **Steuerung:** Beim Landen wirkt ein kleiner Ausschlag um die Mitte rund 70 % stärker als beim NACA 0008.
 - **Gute Alternative:** Das [JX-Fe von Jochen Günzel](https://github.com/jxjo/Airfoils) (CC BY-SA 4.0) reagiert um die Mitte noch direkter. Es ist für Segler ohne Propellerstrahl ausgelegt und hat bei Turbulenz mehr Widerstand. Hier dient es nur als Vergleich, seine Form steckt nicht im Modell.
-- **Festigkeit:** Die Flosse ist rechnerisch rund 24 % weniger verdrehsteif, verdreht sich unter hoher Last aber nur um etwa 0,15°. Das Flattermodell nimmt die Flosse als starr an.
+- **Festigkeit:** Die Flosse ist rechnerisch rund 24 % weniger verdrehsteif, verdreht sich unter hoher Last aber nur um etwa 0,15°.
 
 ### Leitwerksverbinder
 
@@ -119,7 +119,7 @@ Widerstand bei Re 410.000 und Mach 0,26, gewichtet über 0 bis 2° Anstellwinkel
 | 360 km/h, normales Abfangen | 1,3 Nm | 89 MPa | 11 MPa |
 | 360 km/h, größter Auftrieb | 2,6 Nm | 172 MPa | 22 MPa |
 
-Die Arme haben rund fünffache Reserve. Kritisch ist der Knick: Quer zur Faser hält handlaminierte Kohle nur grob 25 bis 35 MPa, im Extremfall bleibt also wenig Reserve. Die Mumpe im Rohr stützt den Knick, das ist hier nicht mitgerechnet. Deshalb gehört ein Bruchversuch dazu. Das Flattermodell nimmt die Verbindung als starr an.
+Die Arme haben rund fünffache Reserve. Kritisch ist der Knick: Quer zur Faser hält handlaminierte Kohle nur grob 25 bis 35 MPa, im Extremfall bleibt also wenig Reserve. Die Mumpe im Rohr stützt den Knick, siehe [Festigkeit](#rumpf-lippe-und-klebungen). Ein Bruchversuch gehört trotzdem dazu.
 
 ## Festigkeit
 
@@ -136,17 +136,51 @@ Grenzlast 876 N am ganzen Flügel, das entspricht rund 80-facher Erdbeschleunigu
 
 Der Beulfaktor wurde mit drei Netzfeinheiten, zwei Laststufen und an einer ebenen Platte gegen die Formel geprüft (5,08 gegen 5,04 N/mm).
 
+### Rumpf, Lippe und Klebungen
+
+![Flattern, Ruderwirkung und Festigkeit](../bilder/struktur.png)
+
+Seit v2.7 als Schalenmodell gerechnet, Last 600 N an der Lippe, dazu die Massenkräfte von Akku und Nase bei 80 g:
+
+| Stelle | Spannung | angesetzt zulässig |
+|---|---|---|
+| Lippe 2 mm | 136 MPa | ca. 350 MPa |
+| **Rumpfhaut an den Ecken der Lippe, ohne Rahmen** | **örtlich rund 300 MPa** | ca. 120 MPa |
+| dieselbe Stelle mit Rahmen aus 3 Lagen Gewebe 200 g | 126 MPa | ca. 350 MPa |
+| Klebung zwischen Holmgurt und Steg (Handrechnung) | rund 7 MPa | ca. 12 MPa |
+| Klebung an der Flügelnase, 3 mm breit (Handrechnung) | rund 1 MPa | ca. 12 MPa |
+
+Der Wert an der Ecke hängt vom Netz ab, die Schwachstelle selbst nicht: Dort springt die Wand von 2,5 auf 0,54 mm. **Der Rahmen um die Flügelöffnung ist deshalb Pflicht.** Er wiegt rund 4 g.
+
+- **Servoöffnungen:** kein messbarer Einfluss. Beulfaktor 3,7, Durchbiegung und Gurtspannung unverändert.
+- **Knick im Verbinder:** Gute Mumpe nimmt dem Knick mehr als die Hälfte des Moments ab, der Querzug sinkt im Extremfall von 22 auf rund 10 MPa. Hohlräume machen das zunichte.
+
 ## Flattern
 
-Ganzer Flieger: Schwingungsformen des Flügels aus dem Schalenmodell, dazu Hub-, Nick- und Rollbewegung, Biegung oder Drehung des Rumpfrohrs, V-Leitwerk und alle Ruder. Luftkräfte nach Theodorsen, symmetrisch und antisymmetrisch, 1 % Dämpfung. „Vorsichtig“ heißt: 60 % Schubsteifigkeit der Schale, 81 % Holmsteifigkeit.
+Ganzer Flieger: Flügel als Balken, abgeglichen am Schalenmodell, dazu alle Starrkörperbewegungen, Rumpfrohr mit Biegung nach oben **und zur Seite** und Drehung, biegsame Flossen mit nachgiebigem Verbinder und alle Ruder. Luftkräfte nach Theodorsen, 1 % Dämpfung. „Vorsichtig“ heißt: 60 % Schubsteifigkeit, 81 % Holmsteifigkeit. Die früheren 461 km/h galten für eine schwächere Anlenkung und waren zu günstig: Das neue Modell ergibt dafür 413 km/h.
 
-| Steifigkeit der Anlenkung (Querruder / Klappe / V-Leitwerk) | Flattern ab (schlechtester Fall) |
+| Fall, vorsichtig gerechnet | Flattern ab |
 |---|---|
-| fühlbares Spiel, sehr weich | rund 70 km/h möglich |
-| 1,5 / 3 / 2 Nm/rad | 374 km/h |
-| **3 / 6 / 2 Nm/rad (Vorgabe) und steifer** | **461 km/h**, meist über 540 km/h |
+| Querruder 5, Klappe 9, V-Leitwerk 2 Nm/rad (**neue Vorgabe**) | **468 km/h** |
+| 4 / 7 / 2 Nm/rad (Test bis v2.6) | 436 km/h, bei halber Dämpfung 395 km/h |
+| 2 / 3,5 / 2 Nm/rad | 334 km/h |
+| 1,5 / 3 / 2 Nm/rad | 301 km/h |
+| **Flosse sitzt locker** | **212 km/h** |
 
-Damit sind 360 km/h mit rund 28 % Abstand zulässig, aber nur mit bestandenem Anlenkungstest. Der Versuch dazu steht in der [Bauanleitung](bauanleitung.md#7-prüfen-vor-dem-erstflug). Der Wert ist eine Rechnung mit vereinfachtem Rumpf und Leitwerk. Ein Standschwingversuch am fertigen Modell ersetzt ihn.
+- Bestimmend sind Querruder und Flügeldrehung. Rumpf und Verbinder begrenzen nicht, solange die Flosse fest und ohne Spiel sitzt.
+- Die Anlenkung am V-Leitwerk braucht mindestens 0,7 Nm/rad, sonst sinkt die Grenze.
+- Damit sind 360 km/h mit 30 % Abstand zulässig, aber nur mit bestandenem Test aus der [Bauanleitung](bauanleitung.md#7-prüfen-vor-dem-erstflug). Bei halber Dämpfung bleiben 18 %. Die Rechnung ersetzt keinen Standschwingversuch am fertigen Flieger.
+
+## Wirkung der Verformung
+
+| Tempo | Querruder | Höhenruder | Stabilitätsmaß |
+|---|---|---|---|
+| langsam | 100 % | 100 % | 16 % |
+| 250 km/h | 83 % | 78 % | 14 % |
+| 320 km/h | 74 % | 67 % | 12 bis 13 % |
+| 360 km/h | 68 % | 60 % | 12 % |
+
+Der Flieger bleibt steuerbar und stabil, Ruderumkehr gibt es in diesem Bereich nicht. Der Propellerstrahl fehlt. Schwerpunkt deshalb erst nach hinten legen, wenn der Schnellflug erprobt ist.
 
 ## Ruder und Servos
 
@@ -252,7 +286,7 @@ Die Profilwerte gelten für eine glatte Oberfläche. Bei sehr kleinen Tiefen am 
 | Erwärmung der Zellen nach 30 s mit 55 A | 12 °C | 7 °C |
 | Landetempo | 11,1 m/s | 11,8 m/s |
 | Akkumitte | y = -48 mm, kein Blei | y = -36 mm, kein Blei |
-| Flattern mit geforderter Anlenkung | ab 461 km/h | ab 461 km/h |
+| Flattern mit geforderter Anlenkung | ab 468 km/h | ab 468 km/h |
 
 Gerechnet mit 5,1 mΩ je Zelle aus einem [unabhängigen Test der 40PL](https://e-cigarette-forum.com/threads/bench-test-results-eve-40pl-70a-4000mah-21700.987035). Derselbe Test schätzt den echten Dauerstrom auf 45 A, das Datenblatt nennt 70 A mit Temperaturabschaltung. **Die Grenze von 55 A bleibt deshalb, sie schützt auch den Motor.** Das höhere Gewicht belastet den Holm bei gleicher Beschleunigung rund 17 % mehr: Mit Rumpf 2 höchstens 68 g statt 80 g fliegen und den Lasttest mit der gleichen Kraft machen. Ab `y = 229 mm` ist der Rumpf gleich, der Übergang weicht um höchstens 0,05 mm ab.
 
@@ -262,11 +296,9 @@ Gerechnet mit 5,1 mΩ je Zelle aus einem [unabhängigen Test der 40PL](https://e
 
 ## Was noch nicht gerechnet ist
 
-- Flattern mit seitlicher Rumpfbiegung und mit echten, gemessenen Schwingungsformen
-- 3D-Strömung am Übergang von Flügel zu Rumpf
-- Lippe als FEM-Modell (bisher nur Handrechnung), Ermüdung, harte Landungen
-- Strömung um den offenen Motor und den Lufteinlass (der Verlust von rund 6 km/h ist geschätzt)
-- Temperatur von Regler und Akku im Rumpf
-- Schwächung der Unterschale durch die vier Servoöffnungen
-- Klebefugen: sie sind im Modell als ideal angenommen
-- Das Rumpfrohr gibt unter Leitwerkslast nach und kostet geschätzt 14 bis 22 % Leitwerkswirkung bei Höchsttempo
+- Schwingungsformen und Dämpfung am echten Flieger (Standschwingversuch)
+- Biegsame Ruder: Querruder und Klappe sind in sich steif angenommen
+- Temperatur von Motor, Regler und Akku mit der geschlossenen Nase
+- Strömung um den offenen Motor und den Lufteinlass
+- Einfluss des Propellers auf Stabilität und Flugdynamik
+- Klebefugen im Detail, Ermüdung, harte Landungen

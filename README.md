@@ -13,7 +13,7 @@
 
 ## Worum es geht
 
-Schnelle Voll-CFK-Modelle entstehen sonst in teuren gefrästen Formen. open speedAIr soll zeigen, dass ein normaler Filamentdrucker reicht: Formen drucken, glätten, laminieren, fliegen. Der Name sagt, worum es geht: **open** für quelloffen, **Speed**, **Air** und darin **AI**, denn der Entwurf ist mit einer KI entstanden und in 68 Optimierungsschleifen gerechnet worden.
+Schnelle Voll-CFK-Modelle entstehen sonst in teuren gefrästen Formen. open speedAIr soll zeigen, dass ein normaler Filamentdrucker reicht: Formen drucken, glätten, laminieren, fliegen. Der Name sagt, worum es geht: **open** für quelloffen, **Speed**, **Air** und darin **AI**, denn der Entwurf ist mit einer KI entstanden und in 70 Optimierungsschleifen gerechnet worden.
 
 ## Eckdaten
 
@@ -83,7 +83,7 @@ Bitte zuerst nur **ein** Formsegment probedrucken, zum Beispiel `leitwerk_A.stl`
 
 | Offene Frage | Was hilft |
 |---|---|
-| **Ruderflattern:** mit steifer Anlenkung rechnerisch ab 461 km/h, mit weicher schon ab 374 km/h | Nachrechnung, Standschwingversuch, Messwerte echter Anlenkungen |
+| **Ruderflattern:** mit steifer Anlenkung rechnerisch ab 468 km/h, mit weicher schon ab 301 km/h, mit lockerer Leitwerksflosse ab 212 km/h | Nachrechnung, Standschwingversuch, Messwerte echter Anlenkungen |
 | **Formen:** Wie glatt wird eine gedruckte Form wirklich? | Probedrucke, Messung der Welligkeit, Tipps zu Füller und Trennmittel |
 | **Flügellippe:** soll rund 600 N aufnehmen | Belastungsversuch am Probestück |
 | **3D-Strömungsrechnung:** ohne Propellerstrahl und ohne laminare Strömung gerechnet | Nachrechnung mit Umschlagmodell und Propeller |
@@ -112,4 +112,4 @@ Kurz: Bauen, ändern und verkaufen ist erlaubt. Wer geänderte Konstruktionen we
 
 ## English summary
 
-open speedAIr is an open-source electric speed plane with a 1.6 m wingspan and about 1.18 kg flying weight. Wing, fuselage and V-tail are hand laminated in carbon fibre, using moulds from an ordinary filament 3D printer (245 mm cube is enough). The design was developed with the help of an AI in 68 optimisation loops. **It has not been built or flown yet.** All figures are calculated, including about 320 km/h in level flight. Test prints, independent flutter and strength checks, and criticism are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+open speedAIr is an open-source electric speed plane with a 1.6 m wingspan and about 1.18 kg flying weight. Wing, fuselage and V-tail are hand laminated in carbon fibre, using moulds from an ordinary filament 3D printer (245 mm cube is enough). The design was developed with the help of an AI in 70 optimisation loops. **It has not been built or flown yet.** All figures are calculated, including about 320 km/h in level flight. Test prints, independent flutter and strength checks, and criticism are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

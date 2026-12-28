@@ -37,7 +37,7 @@ Alle Servos müssen für 8,4 V freigegeben sein. Spielfreiheit ist hier wichtige
 | Biaxgelege Kohle 200 g/m², ±45° | 0,8 m² |
 | Spread Tow 100 g/m² | 0,12 m² |
 | UD-Kohle 150 g/m² | 0,1 m² |
-| Kohlegewebe 200 g/m², 0/90°, für die Lippe | 0,05 m² |
+| Kohlegewebe 200 g/m², 0/90°, für Lippe und Rahmen der Flügelöffnung | 0,07 m² |
 | Kohleroving 16k (oder passende Menge 12k/24k) | 60 m |
 | Glasgewebe 100 g/m² und 160 g/m² | je 0,1 m² |
 | Laminierharz mit Härter, Topfzeit mind. 45 min | 400 g |

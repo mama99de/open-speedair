@@ -1,6 +1,6 @@
 # Optimierungsschleifen
 
-68 Schleifen bis v2.6. Auch Irrwege und eigene Fehler stehen hier, damit sie niemand wiederholen muss.
+70 Schleifen bis v2.7. Auch Irrwege und eigene Fehler stehen hier, damit sie niemand wiederholen muss.
 
 | Nr. | Thema | Ergebnis |
 |---|---|---|
@@ -52,3 +52,5 @@
 | 66 | Zweite Sicherheitsprüfung, neuer Rumpf und Anlenkung | Akkuanschläge berührten die Wand nicht, Flügelschrauben ragten zum Akku, Stecker kaum greifbar, Führungsrohre ohne Stützen, Kleben auf Wachs. Teile und Anleitung geändert |
 | 67 | Motor direkt an den Rumpf geschraubt, Scharfschaltstecker entfällt | Geschlossene Stirn mit eingelegtem GFK-Spant statt gedrucktem Träger. Akku 13 bzw. 5 mm weiter vorn, dadurch kein Blei mehr. Vorderer Akkuanschlag jetzt abschraubbar, sonst wären Regler und Motorschrauben nicht erreichbar |
 | 68 | 3D-Strömungsrechnung des ganzen Fliegers | Keine nennenswerte Ablösung, längsstabil, beide Rümpfe gleich gut. Ohne laminare Strömung am Flügel nur 280 bis 300 statt 322 km/h |
+| 69 | Flattern neu, mit biegsamen Flossen, Verbinder und seitlicher Rumpfbiegung | Grenze für die alte Vorgabe 413 statt 461 km/h. Test für Querruder und Klappe verschärft, damit 468 km/h. Neuer Test für den Sitz der Flossen |
+| 70 | Rumpf an der Flügelöffnung, Servoöffnungen, Verbinderknick, Ruderwirkung | Schwachstelle an den Ecken der Lippe gefunden, Rahmen aus 3 Lagen Gewebe ergänzt. Der Rest hält |

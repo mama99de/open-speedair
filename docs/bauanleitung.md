@@ -60,7 +60,7 @@ Lagen, Zuschnitte und Mengen stehen im [Belegungsplan](belegungsplan.pdf). Die w
 1. **Motorspant einlegen, bevor die Rumpfform geschlossen wird.** Er ist eine 3 mm dicke GFK-Platte, gefräst nach `cad/motorspant.dxf`. Anschleifen, entfetten und mit eingedicktem Harz satt auf die nasse Stirnfläche der Nase drücken. Vier gewachste Schrauben M3×25 stecken von außen durch die Löcher in der Stirnwand der Form und halten ihn genau in Lage. Ihre Enden innen mit Wachs oder Knete rund abdecken, sonst stechen sie den Schlauch an. Die vier Fenster und das Mittelloch mit Knete füllen, nach dem Entformen die Haut darüber von außen aufschleifen.
 2. **Rumpf aufblasen:** Beide Formhälften nass auslegen, an der Naht auf einer Seite 8 bis 10 mm Gewebe überstehen lassen. Dünnen Folienschlauch einlegen, der hinten aus der offenen Form schaut. Form schließen, der Überstand legt sich innen über die Naht. Langsam auf höchstens 0,3 bar aufblasen, mit Druckminderer, und bis zum Aushärten halten. **Vorher ohne Laminat mit Schutzbrille probieren:** Wie viel Druck die gedruckten Formen aushalten, ist nicht erprobt. Schlauch danach nach hinten herausziehen, Rohrende bei `y = 640 mm` absägen.
 3. Flügelausschnitt nach dem 3D-Modell anzeichnen und lieber zu klein schneiden. Vorn bleibt eine 8 mm lange **Lippe** stehen.
-4. **Lippe bauen. Sie hält den Flügel, also hier nicht sparen.** Rund zehn Lagen Kohlegewebe 200 g/m² (0/90°), 40 mm breit, innen unter die Rumpfhaut laminieren. Die Lagen laufen gestaffelt 15 bis 40 mm weit nach vorn in den Rumpf. Dann sofort den in Trennfolie gewickelten Flügel einsetzen und hinten verschrauben: Die Lippe formt sich genau an der Nase ab. Fertig mindestens 2 mm dick. Kohleschnipsel in Harz reichen dafür **nicht**.
+4. **Lippe bauen. Sie hält den Flügel, also hier nicht sparen.** Rund zehn Lagen Kohlegewebe 200 g/m² (0/90°), 40 mm breit, innen unter die Rumpfhaut laminieren. Die Lagen laufen gestaffelt 15 bis 40 mm weit nach vorn in den Rumpf. Dann sofort den in Trennfolie gewickelten Flügel einsetzen und hinten verschrauben: Die Lippe formt sich genau an der Nase ab. Fertig mindestens 2 mm dick. Kohleschnipsel in Harz reichen dafür **nicht**. **Rahmen um die Flügelöffnung, Pflicht:** Drei Lagen Kohlegewebe 200 g/m² (0/90°), 14 mm breit, innen rund um die Öffnung laminieren, von der Lippe bis hinter die Schrauben (`y` −78 bis 69 mm). An den Ecken der Lippe durchlaufen lassen, nicht dort stoßen. Ohne ihn kann die Rumpfhaut neben der Lippe reißen.
 5. **Zentrierkeile** unter den Flügel kleben, **Mutternplatte** mit M4-Einsätzen von innen in den Rumpf harzen. Die Einsätze **von unten** in die Platte einschmelzen, sonst ziehen die Schrauben sie heraus. Als Schrauben **M4×12** verwenden: Sie enden bündig mit der Platte. Längere ragen dem Akku entgegen. Vor dem Einkleben prüfen, dass sie ganz im Einsatz greifen.
 6. **V-Leitwerk:** mit durchgehendem Verbinder, siehe [Abschnitt 6a](#6a-leitwerksverbinder).
 7. **Servobrett** mit beiden Leitwerksservos bei `y = 162 mm` durch die Flügelöffnung einsetzen.
@@ -122,9 +122,11 @@ Diese Punkte sind nicht freiwillig. Fällt einer durch, wird nicht geflogen.
 
 | Ruder | Gewicht | Abstand vom Scharnier | Hinterkante darf nachgeben |
 |---|---|---|---|
-| Querruder | 300 g | 20 mm | höchstens 0,4 mm |
-| Wölbklappe | 500 g | 25 mm | höchstens 0,5 mm |
+| Querruder | 300 g | 20 mm | höchstens 0,3 mm |
+| Wölbklappe | 500 g | 25 mm | höchstens 0,4 mm |
 | V-Leitwerk | 300 g | 12 mm | höchstens 0,3 mm |
+
+**Leitwerksflossen.** Ruder festsetzen, 300 g auf die Scharnierlinie nahe am Rumpf hängen: Die Flosse darf dort höchstens 0,3 mm nachgeben und kein Spiel haben. **Eine lockere Flosse kann rechnerisch schon ab 212 km/h flattern, damit wird nie geflogen.**
 
 Dazu darf an keinem Ruder Spiel fühlbar sein. Hilft bei zu viel Nachgeben: kurzer Servohebel (4 bis 5 mm), langes Ruderhorn (8 bis 10 mm), dickeres Gestänge, am Leitwerk zuerst die Führungsrohre im Rumpf besser abstützen. Gibt ein Ruder bis zum Doppelten nach, gelten höchstens **250 km/h**. Gibt es noch mehr nach oder ist Spiel fühlbar, wird nicht geflogen.
 
