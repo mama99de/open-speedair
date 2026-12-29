@@ -1,5 +1,5 @@
 import sys; from szene import *
-q=float(sys.argv[2]) if len(sys.argv)>2 else .5; W,H=int(1920*q),int(1080*q); sm=int(24 if q<.9 else 110)
+q=float(sys.argv[2]) if len(sys.argv)>2 else .5; W,H=int(1920*q),int(1080*q); sm=int(24 if q<.9 else 56)
 def rausch(m,skala,c1,c2,detail=8):
     n=m.node_tree; N=n.nodes; L=n.links; t=N.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value=skala; t.inputs["Detail"].default_value=detail; r=N.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].position=.35; r.color_ramp.elements[1].position=.65; r.color_ramp.elements[0].color=(*c1,1); r.color_ramp.elements[1].color=(*c2,1); tc=N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"],t.inputs["Vector"]); L.new(t.outputs["Fac"],r.inputs["Fac"]); L.new(r.outputs["Color"],N["Principled BSDF"].inputs["Base Color"])
 def szene_flug():

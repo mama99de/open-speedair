@@ -17,14 +17,14 @@ def skizze():
     T(.05,.963,"So sind Flügel und Leitwerk befestigt",25); T(.05,.942,"Schnitte aus den Konstruktionsdaten, maßstäblich. Haut dicker gezeichnet, damit man sie sieht.",13,GR,"normal")
     T(.05,.902,"1  Flügel von der Seite"); T(.05,.884,"Schnitt durch eine der beiden Schrauben, 11 mm neben der Mitte. Nase rechts.",12.5,GR,"normal")
     a=f.add_axes([.04,.555,.92,.32]); a.set_aspect("equal"); a.axis("off"); a.set_xlim(118,-112); a.set_ylim(-44,50); x=11.
-    for n in("zelle_21","zelle_24"): zeig(a,schnitt(lade(n),0,x,1,2),AK,z=2)
+    for n in("zelle_18","zelle_21"): zeig(a,schnitt(lade(n),0,x,1,2),AK,z=2)
     zeig(a,schnitt(lade("rumpf_vorn"),0,x,1,2),"#cbbf8e",lw=2.6); zeig(a,schnitt(lade("rumpf_hinten"),0,x,1,2),KO,lw=2.6); zeig(a,schnitt(lippe(),0,x,1,2),LI,z=4)
     for n in("fluegel_oben","fluegel_unten"): zeig(a,schnitt(lade(n),0,x,1,2),FL_,lw=2,z=5)
     for n in("gurt_oben","gurt_unten"): zeig(a,schnitt(lade(n),0,x,1,2),"#6b7078",z=4)
-    zeig(a,schnitt(lade("steg_0"),0,x,1,2),HE,z=4); zeig(a,schnitt(lade("mutternplatte_5"),0,x,1,2),HE,ec="#8a877c",z=4); zeig(a,schnitt(lade("buchse_10"),0,x,1,2),HE,ec="#8a877c",z=5); zeig(a,schnitt(lade("schraube_9"),0,x,1,2),ST,ec=INK,z=6)
+    zeig(a,schnitt(lade("steg_0"),0,x,1,2),HE,z=4); zeig(a,schnitt(lade("mutternplatte_2"),0,x,1,2),HE,ec="#8a877c",z=4); zeig(a,schnitt(lade("buchse_7"),0,x,1,2),HE,ec="#8a877c",z=5); zeig(a,schnitt(lade("schraube_6"),0,x,1,2),ST,ec=INK,z=6)
     lab(a,"Lippe aus Kohlelagen,\nmindestens 2 mm dick",(-49,19.3),(-66,42)); lab(a,"Flügelnase steckt\nunter der Lippe",(-41.5,17.6),(-24,42)); lab(a,"Holm",(0,23.),(9,42)); lab(a,"Schraube M4×12,\nKopf versenkt",(58,20.3),(58,42)); lab(a,"Mutternplatte mit\nM4-Einsatz, innen\nim Rumpf eingeklebt",(64,11),(96,-4)); lab(a,"Akku",(10,-16),(10,-39)); lab(a,"Rumpf",(-62,float(schnitt(lade("rumpf_hinten"),0,x,1,2) and min(p[(abs(p[:,0]+62)<6)][:,1].min() for p in schnitt(lade("rumpf_hinten"),0,x,1,2) if (abs(p[:,0]+62)<6).any()))+.3),(-76,-40))
     T(.05,.508,"2  Flügel von vorn"); T(.05,.490,"Schnitt 22 mm vor dem Holm",12.5,GR,"normal"); a=f.add_axes([.03,.10,.44,.375]); a.set_aspect("equal"); a.axis("off"); a.set_xlim(-50,50); a.set_ylim(-42,44); y=-22.
-    for n in("zelle_24","zelle_25","zelle_26"): zeig(a,schnitt(lade(n),1,y,0,2),AK,ec="white",lw=1.5,z=2)
+    for n in("zelle_21","zelle_22","zelle_23"): zeig(a,schnitt(lade(n),1,y,0,2),AK,ec="white",lw=1.5,z=2)
     zeig(a,schnitt(lade("rumpf_hinten"),1,y,0,2),KO,lw=2.6)
     for n in("fluegel_oben","fluegel_unten"): zeig(a,schnitt(lade(n),1,y,0,2),FL_,lw=2,z=5)
     for n in("keil_l","keil_r"): zeig(a,schnitt(lade(n),1,y,0,2),"#ffb08c",ec=FL_,z=5)

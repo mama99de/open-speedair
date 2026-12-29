@@ -25,7 +25,8 @@ def wing(x,r):
     return (a[0]*(1-t)+b[0]*t)*c+dih(x),(a[1]*(1-t)+b[1]*t)*c+dih(x)
 R=np.array([[q["y"],q["breite"],q["hoehe"],q["z"]] for q in G["rumpf"]],float)
 fw,fh,fz=[P(R[:,0],R[:,i]) for i in (1,2,3)]
-fn=lambda y:np.interp(y,[-182,-172,-120,100,190,640],[2.0,2.0,2.5,2.5,2.1,2.0])
+Y1_=-94. if VARIANTE else -98.   # bis hierhin laeuft der Bogen der Nase
+fn=lambda y:np.where(np.asarray(y)<Y1_,2.5-.5*np.clip((Y1_-np.asarray(y,float))/(Y1_+184),0,1)**2,np.interp(y,[-120,100,190,640],[2.5,2.5,2.1,2.0]))
 def hull(y,t):
     """t in [-1,1] Hoehe relativ; -> halbe Breite, z"""
     n=fn(y); return fw(y)/2*(1-np.abs(t)**n)**(1/n),fz(y)+t*fh(y)/2

@@ -31,7 +31,7 @@ def rumpf():
         for c in Z: a.add_patch(Circle(c,d/2,fc=AK,ec="white",lw=1.2))
         w,hh=[float(q(0.)) for q in G[n][:2]]; a.text(0,-41,f"{n}: {w:.1f} × {hh:.1f} mm".replace(".",","),ha="center",fontsize=13,weight="bold",color=INK)
     T(.51,y0-.040,"Was es bringt"); X=(.51,.74,.865); yy=y0-.068
-    rows=[("","18650","21700"),("Zelle","EVE 30PL","EVE 40PL"),("Fluggewicht","1,18 kg","1,32 kg"),("Höchsttempo, 55 A","ca. 321 km/h","ca. 322 km/h"),("Flugzeit bei 200 km/h","10 min","13,5 min"),("Flugzeit bei 250 km/h","5,5 min","7,4 min"),("Erwärmung, 30 s Vollgas","12 °C","7 °C"),("Landetempo","11,1 m/s","11,8 m/s"),("Blei in der Nase","keins","keins")]
+    rows=[("","18650","21700"),("Zelle","EVE 30PL","EVE 40PL"),("Fluggewicht","1,17 kg","1,32 kg"),("Höchsttempo, 55 A","ca. 321 km/h","ca. 322 km/h"),("Flugzeit bei 200 km/h","10 min","13,5 min"),("Flugzeit bei 250 km/h","5,5 min","7,4 min"),("Erwärmung, 30 s Vollgas","12 °C","7 °C"),("Landetempo","11,1 m/s","11,8 m/s"),("Blei in der Nase","keins","keins")]
     for i,r in enumerate(rows):
         for x,t,b in zip(X,r,(0,0,1)): f.text(x,yy-i*.0245,t,fontsize=12.5,color=INK if i else GR,weight="bold" if (i==0 or b) else "normal")
         f.add_artist(plt.Line2D([.51,.965],[yy-i*.0245-.008]*2,color="#e2e2e2",lw=.8))

@@ -9,6 +9,6 @@ part "Mutternplatte" {
   durchgang = hole(koerper.end, at: [[11 mm, 0], [-11 mm, 0]], d: 4.5 mm)
   // Gewindeeinsätze M4 von unten, oben hält ein 1 mm dicker Bund
   sketch einsatz_plan on xy { einsaetze = repeat(circle(d: 5.6 mm), at: [[11 mm, 0], [-11 mm, 0]]) }
-  einsatz = cut(einsatz_plan, depth: 5 mm)
+  einsatz = cut(einsatz_plan, both: true, depth: 10 mm)
   frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

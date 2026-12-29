@@ -76,11 +76,13 @@ def allwing():
             if up: U=np.array([[0,1,0],[0,0,-1],[1,0,0]]); 
             save(M,n,U); rep(n,None); np.save(f"stl/.{n}.npy",0) if False else None
 # ---------- Rumpf ----------
-Y0R=float(R[0,0]); YE=list(np.linspace(-200,658,5)); ZF=52.   # Segmentstoesse fest, Stirnwand der Form 12 mm dick
+Y0R=float(R[0,0]); YE=list(np.linspace(-200,658,5)); YE[4]=685.; YR=640.; DS=10.; ZF=52.   # Segmentstoesse fest, Stirnwand der Form 12 mm dick
 def frow(y,side,fein=False):
     q=min(max(y,Y0R),640); th=np.linspace(-np.pi/2,np.pi/2,241 if fein else 73); t=np.sin(th); w,z=hull(q,t); 
     if fein: w=np.maximum(w,ansatz_x(q,z)); w[0]=w[-1]=0
-    if y<Y0R: w=0*w      # hinten bleibt die Form offen: dort kommt der Schlauch zum Aufblasen heraus
+    if y<Y0R: w=0*w
+    if y>YR:              # hinter dem Rumpfende: runder Kanal 10 mm fuer den Schlauch zum Aufblasen, 8 mm weicher Uebergang
+        k=min((y-YR)/8,1); k=k*k*(3-2*k); zm=float(fz(YR)); w=w+(DS/2*np.cos(th)-w)*k; z=z+(zm+DS/2*t-z)*k; w[0]=w[-1]=0
     zc=float(fz(q)); lo=np.linspace(zc-ZF,z[0],6)[:-1]; hi=np.linspace(z[-1],zc+ZF,6)[1:]
     return np.r_[lo,z,hi],np.r_[0*lo,w,0*hi]
 def fusseg(k,side):
@@ -88,7 +90,7 @@ def fusseg(k,side):
     if fein: v0,v1=VY+tl(0),VY+tl(0)+tc(0); ys=[v for v in ys if not v0-.6<v<v1+.6]+list(np.linspace(v0,v0+8,33))+list(np.linspace(v0+8,v1,80))[1:]+[v0-.02,v1+.02]
     ys=set(ys)
     if a<Y0R: ys|={Y0R-.02,Y0R}
-    if b>640: ys|={640.,640.02}
+    if b>YR: ys|=set(YR+np.linspace(0,8,17))
     ys=sorted(ys); rows=[];HF=38.; 
     for y in ys: z,w=frow(y,side,fein); rows.append(np.c_[z,-w])
     M=solid(ys,rows,[-HF]*len(ys)); zc=lambda y:float(fz(min(max(y,Y0R),640))); tool=[]

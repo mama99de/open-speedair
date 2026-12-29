@@ -29,7 +29,7 @@ def szene_formen():
     G_=druck("DruckC",(.60,.17,.03)); YE=np.linspace(-200,658,5)
     for k in range(4):
         def lay(v,k=k):   # stl=(zv, ??, y)
-            y=v[:,2]+YE[k]; zm=min(float(fz(min(max(q,-182),640))) for q in np.linspace(YE[k],YE[k+1],50)); return np.c_[y-215,v[:,0]-300.+zm,v[:,1]]
+            y=v[:,2]+YE[k]; zm=min(float(fz(min(max(q,-188),640))) for q in np.linspace(YE[k],YE[k+1],50)); return np.c_[y-215,v[:,0]-300.+zm,v[:,1]]
         form(f"rumpf_rechts_{k+1}",G_ if k%2 else druck("DruckD",(.68,.21,.045)),1,lay)
     form("leitwerk_A",A,1,lambda v:np.c_[v[:,2]+520,v[:,0]-300,v[:,1]])
     tb=mat("Tisch",(.34,.33,.31),.7); rausch(tb,6,(.30,.29,.27),(.37,.36,.34)); mesh("T",[(-80,-60,-.02),(80,-60,-.02),(80,60,-.02),(-80,60,-.02)],[[0,1,2,3]],[tb],None,False)
@@ -39,7 +39,7 @@ def szene_innen():
     s=reset(); welt((.05,.06,.08),.8); g=bpy.data.objects.new("g",None); s.collection.objects.link(g); ob=[]
     gl=mat("Klar",(.45,.62,.85),.12,0,0,.16); go=mat("KlarO",OR,.2,0,0,.45); kl=[gl,go,mat("FugeK",(.1,.1,.1),.5,0,0,.35),gl]; 
     ob+=fluegel(mats=kl)+[rumpf(mats=[gl,gl])]
-    P_=dict(motortraeger=mat("PA",(.05,.05,.055),.6),regler=mat("Regler",(.03,.13,.38),.4),zelle=mat("Zelle",(.03,.33,.12),.35,0,.5),servo8=mat("Servo",(.20,.45,.75),.35,.2),fservo=mat("Servo",(.2,.45,.75),.35,.2),servobrett=mat("ASA",(.75,.73,.66),.55),servowange=mat("ASA",(.75,.73,.66),.55),steg=mat("ASA",(.75,.73,.66),.55),h=mat("Hilf",(.15,.55,.22),.5),rs=mat("ASA",(.75,.73,.66),.55),gurt=carbon(),keil=mat("Orange",OR,.3,0,1.),akku=mat("ASA",(.75,.73,.66),.55),scharf=mat("Gelb",(.85,.55,.02),.4),mutter=mat("ASA",(.75,.73,.66),.55),buchse=mat("ASA",(.75,.73,.66),.55),empf=mat("Empf",(.35,.05,.45),.4),schraube=mat("Stahl",(.55,.56,.58),.25,1))
+    P_=dict(motorspant=mat("PA",(.62,.66,.50),.5),regler=mat("Regler",(.03,.13,.38),.4),zelle=mat("Zelle",(.03,.33,.12),.35,0,.5),servo8=mat("Servo",(.20,.45,.75),.35,.2),fservo=mat("Servo",(.2,.45,.75),.35,.2),servobrett=mat("ASA",(.75,.73,.66),.55),servowange=mat("ASA",(.75,.73,.66),.55),steg=mat("ASA",(.75,.73,.66),.55),h=mat("Hilf",(.15,.55,.22),.5),rs=mat("ASA",(.75,.73,.66),.55),gurt=carbon(),keil=mat("Orange",OR,.3,0,1.),akku=mat("ASA",(.75,.73,.66),.55),scharf=mat("Gelb",(.85,.55,.02),.4),mutter=mat("ASA",(.75,.73,.66),.55),buchse=mat("ASA",(.75,.73,.66),.55),empf=mat("Empf",(.35,.05,.45),.4),schraube=mat("Stahl",(.55,.56,.58),.25,1))
     for f in sorted(glob.glob("/home/claude/render/mesh/*.stl")):
         b=os.path.basename(f)[:-4]; m=next((v for k,v in P_.items() if b.startswith(k)),None)
         if m: ob.append(stl(b,m,True))

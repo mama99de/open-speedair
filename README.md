@@ -20,7 +20,7 @@ Schnelle Voll-CFK-Modelle entstehen sonst in teuren gefrästen Formen. open spee
 | | Wert |
 |---|---|
 | Spannweite, Fläche | 1600 mm, 16 dm² |
-| Fluggewicht | ca. 1,18 kg |
+| Fluggewicht | ca. 1,17 kg |
 | Höchsttempo waagerecht | ca. 320 km/h (280 bis 340, je nach Oberfläche der Formen), höchstens 30 s am Stück |
 | Mit 45 A Akkustrom | ca. 300 km/h |
 | Zulässig, auch im Sturzflug | **250 km/h**, nach bestandener Volllastprobe und Anlenkungstest **360 km/h** |

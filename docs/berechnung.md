@@ -280,7 +280,7 @@ Die Profilwerte gelten für eine glatte Oberfläche. Bei sehr kleinen Tiefen am 
 | Zelle | EVE 30PL, 3,0 Ah | EVE 40PL, 4,0 Ah |
 | Akku mit Verkabelung | 305 g | 443 g |
 | Größter Querschnitt | 47,8 × 52,0 mm | 56,6 × 55,4 mm |
-| Fluggewicht | 1,18 kg | 1,32 kg |
+| Fluggewicht | 1,17 kg | 1,32 kg |
 | Höchsttempo mit 55 A | 321 km/h | 322 km/h, also gleich |
 | Flugzeit bei 200 km/h, 80 % entladen | 10 min | 13,5 min |
 | Erwärmung der Zellen nach 30 s mit 55 A | 12 °C | 7 °C |

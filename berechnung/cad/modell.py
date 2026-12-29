@@ -217,7 +217,7 @@ for sg,n in ((1,'l'),(-1,'r')):
     for y in (-30.,-25,-20,-14.):
         a=[(sg*12.0,top(y)),(sg*(22.2 if V21 else 19.0),top(y)),(sg*(21.1 if V21 else 17.9),6.5),(sg*12.0,6.5)]; S.append([[p[0],y,p[1]] for p in [a[0],a[0],a[1],a[1],a[2],a[2],a[3],a[3],a[0]]])
     write('keil_'+n,'Zentrierkeil '+('links' if sg>0 else 'rechts'),'"ASA"','#e8571c','made by print(walls: 4, infill: 100)','  // klebt unter dem Flügel und liegt an der Rumpfwand an\n  keil = '+sew(S)+'\n')
-box('mutternplatte','Mutternplatte','"ASA"','#e8e6df',42. if V21 else 36,13,6,made='made by print(walls: 5, infill: 100)',extra='  // Durchgang für die Schrauben\n  durchgang = hole(koerper.end, at: [[11 mm, 0], [-11 mm, 0]], d: 4.5 mm)\n  // Gewindeeinsätze M4 von unten, oben hält ein 1 mm dicker Bund\n  sketch einsatz_plan on xy { einsaetze = repeat(circle(d: 5.6 mm), at: [[11 mm, 0], [-11 mm, 0]]) }\n  einsatz = cut(einsatz_plan, depth: 5 mm)\n')
+box('mutternplatte','Mutternplatte','"ASA"','#e8e6df',42. if V21 else 36,13,6,made='made by print(walls: 5, infill: 100)',extra='  // Durchgang für die Schrauben\n  durchgang = hole(koerper.end, at: [[11 mm, 0], [-11 mm, 0]], d: 4.5 mm)\n  // Gewindeeinsätze M4 von unten, oben hält ein 1 mm dicker Bund\n  sketch einsatz_plan on xy { einsaetze = repeat(circle(d: 5.6 mm), at: [[11 mm, 0], [-11 mm, 0]]) }\n  einsatz = cut(einsatz_plan, both: true, depth: 10 mm)\n')
 from shapely.geometry import Point as PT_
 Z_AK=((11.,-18.65),(-11.,-18.65),(0,.4)) if V21 else ((9.5,-16.3),(-9.5,-16.3),(0,.2)); Y_AK=(-73.6,-1.4) if V21 else (-82.6,-15.8); AD=3.5
 OHR=((20.,1.),(-20.,1.)) if V21 else ((16.3,1.),(-16.3,1.))

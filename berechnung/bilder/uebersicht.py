@@ -44,7 +44,7 @@ for s in (1,-1):
     vx=np.linspace(0,800,60); zz=np.array([wing(float(t),np.array([.3])) for t in vx])[:,:,0]; P(np.r_[np.c_[FX+s*vx*.45,FY+(zz[:,0]+17.8)*.45],np.c_[FX+s*vx*.45,FY+(zz[:,1]+17.8)*.45][::-1]],K,4)
     P([[FX+s*8*.45*1,FY+11*.45],[FX+s*(8+155*c)*.45 if False else FX+s*(8+155*np.cos(np.radians(42)))*.45,FY+(12.6+hh_)*.45],[FX+s*(8+153*np.cos(np.radians(42)))*.45,FY+(16.6+hh_)*.45],[FX+s*5*.45,FY+15*.45]],O,3)
 t=np.linspace(0,2*np.pi,60); P(np.c_[FX+22.2*.45*np.cos(t),FY-1*.45+24.3*.45*np.sin(t)],GL,5); a.text(210,-330,"Vorn",fontsize=12,color=GR,weight="bold")
-a.text(-900,535,"open speedAIr",fontsize=30,weight="bold",color=INK); a.text(-900,497,"Version 2.6 · maßstäblich aus den Konstruktionsdaten",fontsize=12.5,color=GR)
+a.text(-900,535,"open speedAIr",fontsize=30,weight="bold",color=INK); a.text(-900,497,"Version 2.8 · maßstäblich aus den Konstruktionsdaten",fontsize=12.5,color=GR)
 D=[("321 km/h","Höchsttempo waagerecht\n(281 bis 339 je nach Oberfläche)"),("1,17 kg","Fluggewicht"),("16 dm²","Flügelfläche"),("11,1 m/s","Landetempo mit Klappen"),("3,6-fach","Beulsicherheit bei\n80-facher Erdbeschleunigung")]
 for i,(b,t_) in enumerate(D): a.text(-880+i*370,-610,b,fontsize=19,weight="bold",color=O,va="center"); a.text(-880+i*370,-632,t_,fontsize=10.5,color=INK,va="top")
 a.text(970,-692,"Alle Werte gerechnet. Noch nicht gebaut, belastet oder geflogen.",fontsize=9.5,color=GR,ha="right")

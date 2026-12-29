@@ -1,6 +1,6 @@
 # Optimierungsschleifen
 
-70 Schleifen bis v2.7. Auch Irrwege und eigene Fehler stehen hier, damit sie niemand wiederholen muss.
+73 Schleifen bis v2.8. Auch Irrwege und eigene Fehler stehen hier, damit sie niemand wiederholen muss.
 
 | Nr. | Thema | Ergebnis |
 |---|---|---|
@@ -54,3 +54,6 @@
 | 68 | 3D-Strömungsrechnung des ganzen Fliegers | Keine nennenswerte Ablösung, längsstabil, beide Rümpfe gleich gut. Ohne laminare Strömung am Flügel nur 280 bis 300 statt 322 km/h |
 | 69 | Flattern neu, mit biegsamen Flossen, Verbinder und seitlicher Rumpfbiegung | Grenze für die alte Vorgabe 413 statt 461 km/h. Test für Querruder und Klappe verschärft, damit 468 km/h. Neuer Test für den Sitz der Flossen |
 | 70 | Rumpf an der Flügelöffnung, Servoöffnungen, Verbinderknick, Ruderwirkung | Schwachstelle an den Ecken der Lippe gefunden, Rahmen aus 3 Lagen Gewebe ergänzt. Der Rest hält |
+| 71 | Hinweis aus der Praxis: Knick in der Rumpfnase | Hinter dem Motor war der Rumpf erst zylindrisch und wurde dann schnell breiter. Jetzt ein durchgehender Bogen bis zur vollen Breite, bei beiden Rümpfen. Vorn genau 40 mm Durchmesser |
+| 72 | Hinweis aus der Praxis: Platz für den Schlauch zum Aufblasen | Die Rumpfform endete hinten mit einem 18 mm kurzen, ovalen Auslauf. Jetzt runder 10-mm-Kanal, Form hinten 27 mm länger |
+| 73 | Mutternplatte nachgemessen | Die Taschen für die M4-Gewindeeinsätze fehlten in der Druckdatei, der Schnitt ging ins Leere. Behoben, wer die Platte schon gedruckt hat, muss sie neu drucken |

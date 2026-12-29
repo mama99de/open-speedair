@@ -2,7 +2,7 @@
 
 Alle Dateien liegen in Druckrichtung, Einheit Millimeter.
 
-**`formen/`**: 24 Formsegmente, je einmal drucken. PETG oder ASA, 3 bis 4 Wände, 10 % Füllung, höchstens 0,16 mm Schichthöhe.
+**`formen/`**: 24 Formsegmente, je einmal drucken. PETG oder ASA, 3 bis 4 Wände, 10 % Füllung, höchstens 0,16 mm Schichthöhe. Das längste Teil ist 241,5 mm hoch (`rumpf_rechts_4` und `rumpf_links_4`, mit dem 10-mm-Kanal für den Schlauch zum Aufblasen).
 
 **`innenteile/`**, ASA mit 100 % Füllung, wenn nicht anders angegeben:
 

@@ -15,12 +15,12 @@ def stift(p,q_,r=.35,c="Orange"):
     for i in range(n):
         u,v=a.lerp(b,i/n),a.lerp(b,(i+.55)/n); bpy.ops.mesh.primitive_cylinder_add(radius=r*SC,depth=(v-u).length,location=(u+v)/2); o=bpy.context.object; o.rotation_euler=(b-a).to_track_quat("Z","Y").to_euler(); o.data.materials.append(m)
 ko=lambda:mat("KohleGlatt",(.045,.049,.058),.62,.1,.12); glas=lambda:mat("Glas",(.80,.76,.64),.35,0,.7); st=lambda:mat("Stahl",(.62,.63,.66),.25,1); neon=lambda:mat("Teil",(.88,.16,.02),.45); hell=lambda:mat("Hell",(.78,.77,.72),.5); lip=lambda:mat("Lippe",(.02,.42,.75),.5)
-def rumpfteile(): return [ob(bef.lade("rumpf_vorn"),glas()),ob(bef.lade("rumpf_hinten"),ko()),ob(bef.lippe(),lip()),ob(bef.lade("mutternplatte_5"),hell()),stl('motortraeger',mat('Traeger',(.03,.032,.036),.6),True)]
+def rumpfteile(): return [ob(bef.lade("rumpf_vorn"),glas()),ob(bef.lade("rumpf_hinten"),ko()),ob(bef.lippe(),lip()),ob(bef.lade("mutternplatte_2"),hell()),stl('motorspant',mat('Traeger',(.03,.032,.036),.6),True)]
 def kurz(n,m,b=150):
     k=bef.M(bef.lade(n)).trim_by_plane([-1,0,0],-b).trim_by_plane([1,0,0],-b); h=bef.Tm(k); o=ob(h,m); o.data.materials.append(mat("FlS",(.95,.30,.04),.8))
     for p,c in zip(o.data.polygons,np.abs(h.triangles_center[:,0])>b-1e-3): p.material_index=int(c)
     return o
-def fluegelteile(): return [kurz(n,ko()) for n in("fluegel_oben","fluegel_unten")]+[kurz(n,mat("KohleKlappe",(.085,.092,.105),.62,.1,.12)) for n in("klappe","klappe_l")]+[kurz(n,mat("Gurt",(.18,.19,.21),.7)) for n in("gurt_oben","gurt_unten")]+[ob(bef.lade("steg_0"),hell())]+[ob(bef.lade(n),neon()) for n in("keil_l","keil_r")]+[ob(bef.lade(n),hell()) for n in("buchse_10","buchse_12")]
+def fluegelteile(): return [kurz(n,ko()) for n in("fluegel_oben","fluegel_unten")]+[kurz(n,mat("KohleKlappe",(.085,.092,.105),.62,.1,.12)) for n in("klappe","klappe_l")]+[kurz(n,mat("Gurt",(.18,.19,.21),.7)) for n in("gurt_oben","gurt_unten")]+[ob(bef.lade("steg_0"),hell())]+[ob(bef.lade(n),neon()) for n in("keil_l","keil_r")]+[ob(bef.lade(n),hell()) for n in("buchse_7","buchse_9")]
 A={}
 def bild_flaeche():
     s=reset(); rumpfteile(); g=bpy.data.objects.new("F",None); s.collection.objects.link(g); 
@@ -30,7 +30,7 @@ def bild_flaeche():
     piv=Vector(T3(0,-44,18.5)); d=math.radians(-10); g.matrix_world=Matrix.Translation(piv+Vector((0,-.30,1.0)))@Matrix.Rotation(-d if False else d*-1,4,"X")@Matrix.Translation(-piv)
     R=g.matrix_world.copy()
     for sg in (1,-1):
-        c=R@Vector(T3(sg*11,58,21)); n=(R.to_3x3()@Vector((0,0,1))).normalized(); o=ob(bef.lade("schraube_9" if sg>0 else "schraube_11"),st()); o.matrix_world=Matrix.Translation(n*.34)@R; 
+        c=R@Vector(T3(sg*11,58,21)); n=(R.to_3x3()@Vector((0,0,1))).normalized(); o=ob(bef.lade("schraube_6" if sg>0 else "schraube_8"),st()); o.matrix_world=Matrix.Translation(n*.34)@R; 
         top=c+n*.14; u=lambda v:(v.x/SC,-v.y/SC,v.z/SC); stift(u(top),u(c+n*.0)); stift(u(c-n*.07),(sg*11,58,15.2))
     a=R@Vector(T3(0,-46,18)); stift((a.x/SC,-a.y/SC,a.z/SC),(0,-41,18.5))
     grund(-1.4); z=(0,-.12,.62); stil(z); kamera((4.6,-3.3,2.0),z,62); raus("bef_flaeche",W,H,sm); g_=lambda *p:R@Vector(T3(*p)); punkte("bef_flaeche",dict(nase=g_(140,-40,20.5),holm=g_(150,0,24),keil=g_(15,-22,8),buchse=g_(-11,58,20.4),schraube=o.matrix_world@Vector(T3(-11,58,14)),platte=T3(16,60,14.6),lippe=T3(12,-40,20),glas=T3(18,-130,14),rohr=T3(6,190,8)))
@@ -44,12 +44,12 @@ def bild_schnitt():
         h=halb(t,x); o=ob(h,m); o.data.materials.append(cap); c=h.triangles_center[:,0]>x-1e-3
         for p,k in zip(o.data.polygons,c): p.material_index=1 if k else 0
     hc=mat("Kohleschnitt",(.13,.14,.16),.9)
-    sch("rumpf_vorn",glas(),mat("GlasS",(.9,.85,.6),.9)); sch("rumpf_hinten",ko(),hc); sch(bef.lippe(),lip(),mat("LippeS",(.03,.50,.88),.8)); sch("mutternplatte_5",hell(),mat("HellS",(.80,.79,.74),.9))
+    sch("rumpf_vorn",glas(),mat("GlasS",(.9,.85,.6),.9)); sch("rumpf_hinten",ko(),hc); sch(bef.lippe(),lip(),mat("LippeS",(.03,.50,.88),.8)); sch("mutternplatte_2",hell(),mat("HellS",(.80,.79,.74),.9))
     fc=mat("FlS",(.95,.30,.04),.8)
     for n in("fluegel_oben","fluegel_unten"): sch(n,ko(),fc)
     for n in("gurt_oben","gurt_unten"): sch(n,mat("Gurt",(.18,.19,.21),.7),mat("GurtS",(.40,.42,.46),.9))
-    sch("steg_0",hell(),mat("HellS",(.80,.79,.74),.9)); sch("buchse_10",hell(),mat("HellS",(.80,.79,.74),.9)); sch("buchse_12",hell(),hell()); ob(bef.lade("schraube_9"),st()); ob(bef.lade("schraube_11"),st()); ob(bef.lade("keil_r"),neon()); sch("keil_l",neon(),neon())
-    for i in range(21,27): sch(f"zelle_{i}",mat("Zelle",(.10,.42,.20),.4),mat("ZelleS",(.16,.52,.28),.9))
+    sch("steg_0",hell(),mat("HellS",(.80,.79,.74),.9)); sch("buchse_7",hell(),mat("HellS",(.80,.79,.74),.9)); sch("buchse_9",hell(),hell()); ob(bef.lade("schraube_6"),st()); ob(bef.lade("schraube_8"),st()); ob(bef.lade("keil_r"),neon()); sch("keil_l",neon(),neon())
+    for i in range(18,24): sch(f"zelle_{i}",mat("Zelle",(.10,.42,.20),.4),mat("ZelleS",(.16,.52,.28),.9))
     grund(-1.4); z=(.11,-.10,.10); stil(z); licht((5,1,1.5),z,160,3); kamera((3.9,1.15,1.35),z,72); raus("bef_schnitt",W,H,sm); punkte("bef_schnitt",dict(lippe=T3(11,-52,18.5),nase=T3(11,-42,18),holm=T3(11,3,22),schraube=T3(11,58,9),buchse=T3(11,54,18.5),platte=T3(11,53,11),akku=T3(11,-30,-16),haut=T3(11,30,24.5),keil=T3(-15,-22,9)))
 def bild_leitwerk():
     s=reset(); ob(bef.lade("rumpf_hinten"),ko()); a=math.radians(42); le_=trimesh.load("/home/claude/formen-a68b/stl/leitwerk_klebelehre.stl"); le_.apply_translation([-90,572,-20]); 
