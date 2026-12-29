@@ -239,13 +239,14 @@ OpenFOAM 1912, stationär, Turbulenzmodell k-ω SST mit Wandfunktionen, halbes M
 | 5° | 0,537 | 23,2 N | −0,097 |
 
 **Was herauskommt**
-- **Keine nennenswerte Ablösung.** Rückströmung gibt es im Geradeausflug nur auf 0,24 % der Oberfläche, bei 5° auf 1 %. Übergang von Flügel zu Rumpf, Motorstufe und Leitwerksansatz sind unauffällig.
+- **Keine nennenswerte Ablösung.** Rückströmung gibt es im Geradeausflug nur auf 0,23 % der Oberfläche, bei 5° auf 1 %. Übergang von Flügel zu Rumpf, Motorstufe und Leitwerksansatz sind unauffällig.
 - **Längsstabil.** Das Stabilitätsmaß beträgt hier rund 17 % der mittleren Flügeltiefe, das einfachere Verfahren ergab 11 bis 12 %. Der Propellerstrahl fehlt und wirkt eher destabilisierend. Der Schwerpunkt bleibt deshalb, wo er ist.
 - **Rumpf mit Motor und Leitwerk passen zu den Formeln:** 1,5 statt 1,4 N und 1,1 statt 1,0 N.
 - **Flügel:** 9,8 N gegen 8,3 N aus XFOIL, beide voll turbulent. Der 3D-Wert ist wegen des Netzes noch zu hoch.
-- **Beide Rümpfe sind gleich gut:** 13,02 N mit dem 21700-Rumpf, 13,00 N mit dem 18650-Rumpf.
+- **Beide Rümpfe sind praktisch gleich gut:** 13,03 N mit dem 21700-Rumpf, 12,92 N mit dem 18650-Rumpf.
+- **Neue Rumpfnase (v2.8):** Der durchgehende Bogen ändert den Widerstand kaum. 18650: 12,92 statt 13,00 N auf dem mittleren und 12,48 statt 12,49 N auf dem feinsten Netz. 21700: 13,03 statt 13,02 N. Solche Unterschiede liegen unter der Genauigkeit der Rechnung.
 
-**Wie genau ist das?** Der Widerstand hängt noch vom Netz ab: 13,6 N (0,53 Mio. Zellen), 13,0 N (0,86 Mio.), 12,5 N (1,38 Mio.). Auf unendlich feines Netz hochgerechnet liegen etwa 11 bis 12 N nahe. Die Tabelle stammt vom mittleren Netz.
+**Wie genau ist das?** Der Widerstand hängt noch vom Netz ab: 13,6 N (0,53 Mio. Zellen), 13,0 N (0,86 Mio.), 12,5 N (1,38 Mio.). Auf unendlich feines Netz hochgerechnet liegen etwa 11 bis 12 N nahe. Die Tabelle stammt vom mittleren Netz und noch von der Rumpfnase aus v2.7.
 
 **Was das fürs Tempo heißt:** Die Rechnung nimmt überall turbulente Strömung an, das ist der ungünstige Fall. Der Planungswert von 322 km/h (8,8 N) setzt voraus, dass die Strömung vorn am Flügel glatt anliegt. Gelingt das nicht, sind eher 280 bis 300 km/h zu erwarten. **Die glatte Flügelvorderseite ist damit der wichtigste Punkt beim Bau.**
 
